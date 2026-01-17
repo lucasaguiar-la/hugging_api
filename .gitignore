@@ -1,0 +1,6 @@
+.env
+api/*
+config/*
+modules/*
+utils/*
+main.py
