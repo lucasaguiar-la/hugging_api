@@ -2,6 +2,7 @@ import os
 import yaml
 from dotenv import load_dotenv
 from string import Template
+from database.queries import USED_PHRASES
 
 def load_db_config(yaml_path):
     """
@@ -26,3 +27,15 @@ def load_db_config(yaml_path):
     except Exception as e:
         print(f"Erro ao carregar o arquivo YAML: {e}")
         raise e
+
+def change_use(phrase, conn, cursor):
+    """
+    Alterna a coluna de 'uso' da frase para True (caso sorteada)
+    """
+    try:
+        query = USED_PHRASES(phrase)
+        cursor.execute(query)
+        conn.commit()
+
+    except Exception as e:
+        print(f"Erro ao alterar coluna da frase: {e}")
