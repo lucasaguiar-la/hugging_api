@@ -1,0 +1,28 @@
+import os
+import yaml
+from dotenv import load_dotenv
+from string import Template
+
+def load_db_config(yaml_path):
+    """
+    Carrega o arquivo YAML e substitui placeholders
+    com variáveis de ambiente (.env).
+    """
+    print("Carregando o arquivo YAML...")
+
+    load_dotenv()
+
+    try:
+        with open(yaml_path, "r") as file:
+            raw_yaml = file.read()
+
+        # Substitui ${VAR} pelos valores do .env
+        template = Template(raw_yaml)
+        resolved_yaml = template.substitute(os.environ)
+
+        print("Arquivo YAML carregado com sucesso.")
+        return yaml.safe_load(resolved_yaml)["database"]
+
+    except Exception as e:
+        print(f"Erro ao carregar o arquivo YAML: {e}")
+        raise e
