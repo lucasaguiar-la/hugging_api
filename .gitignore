@@ -1,6 +1,7 @@
 .env
+venv
 api/*
 config/*
-modules/*
+modules/card_builder.py
 utils/*
-main.py
+notes.txt
