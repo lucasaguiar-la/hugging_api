@@ -2,7 +2,3 @@ __pycache__
 
 .env
 venv
-
-modules/card_builder.py
-
-notes.txt

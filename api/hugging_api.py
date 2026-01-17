@@ -2,7 +2,7 @@ from openai import OpenAI
 from dotenv import load_dotenv
 from modules.token import get_token
 from utils.chat_utils import clean_response
-from config.config import (URL)
+from config.config import (URL, MODEL)
 
 load_dotenv()
 
@@ -21,7 +21,7 @@ def get_ai_response(phrase):
         )
 
         agent = client.chat.completions.create(
-            model="HuggingFaceTB/SmolLM3-3B:hf-inference",
+            model=MODEL,
             messages=[
                 {
                     "role": "system",
