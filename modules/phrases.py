@@ -1,7 +1,7 @@
 from database.db_connection import get_connection
 from utils.db_utils import change_use
-from database.queries import RANDOM_PHRASE
-from config.config import YAML_PATH
+from database.queries import (RANDOM_PHRASE)
+from config.config import (YAML_PATH)
 
 def get_phrase():
     """
@@ -21,7 +21,7 @@ def get_phrase():
         # Atualiza o uso da frase
         change_use(phrase, conn, cursor)
 
-        return phrase
+        return str(phrase[0])
 
     except Exception as e:
         print(f"Erro ao gerar a frase: {e}")
