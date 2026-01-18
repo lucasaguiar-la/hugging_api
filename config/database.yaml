@@ -1,8 +1,0 @@
-# Configuracao do banco PostgreSQL
-database:
-  driver: postgresql
-  name: hugging_face
-  user: "${DB_USER}"
-  password: "${DB_PASSWORD}"
-  host: localhost
-  port: 5432

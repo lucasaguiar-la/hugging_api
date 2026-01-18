@@ -1,0 +1,14 @@
+body {
+    margin: 10rem auto;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 50px;
+    border-radius: 8px;
+    text-align: center;
+    background: white;
+}
