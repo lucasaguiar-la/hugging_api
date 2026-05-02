@@ -1,3 +1,4 @@
+from app.utils.logger import logger
 from app.modules.token import get_token
 from app.utils.chat_utils import clean_response
 from app.core.config import (URL, MODEL)
@@ -11,7 +12,7 @@ def get_ai_response(phrase):
     """
     Faz uma chamada para a API do Hugging Face.
     """
-    print("Analisando frase com a IA...")
+    logger.info("Analisando frase com a IA...")
 
     try:
         token = get_token()
@@ -53,10 +54,10 @@ def get_ai_response(phrase):
         )
 
         agent_awnser = agent.choices[0].message.content
-        print("Frase analisada com sucesso.")
+        logger.info("Frase analisada com sucesso.")
 
         return clean_response(agent_awnser)
 
     except Exception as e:
-        print(f"Erro ao analisar a frase: {e}")
+        logger.error(f"Erro ao analisar a frase: {e}")
         raise e

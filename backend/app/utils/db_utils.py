@@ -1,3 +1,4 @@
+from app.utils.logger import logger
 from app.database.queries import (USED_PHRASES)
 
 import os
@@ -10,7 +11,7 @@ def load_db_config(yaml_path):
     Carrega o arquivo YAML e substitui placeholders
     com variáveis de ambiente (.env).
     """
-    print("Carregando o arquivo YAML...")
+    logger.info("Carregando o arquivo YAML...")
 
     load_dotenv()
 
@@ -22,11 +23,11 @@ def load_db_config(yaml_path):
         template = Template(raw_yaml)
         resolved_yaml = template.substitute(os.environ)
 
-        print("Arquivo YAML carregado com sucesso.")
+        logger.info("Arquivo YAML carregado com sucesso.")
         return yaml.safe_load(resolved_yaml)["database"]
 
     except Exception as e:
-        print(f"Erro ao carregar o arquivo YAML: {e}")
+        logger.error(f"Erro ao carregar o arquivo YAML: {e}")
         raise e
 
 def change_use(phrase, conn, cursor):
@@ -39,4 +40,4 @@ def change_use(phrase, conn, cursor):
         conn.commit()
 
     except Exception as e:
-        print(f"Erro ao alterar coluna da frase: {e}")
+        logger.error(f"Erro ao alterar coluna da frase: {e}")

@@ -13,7 +13,7 @@ async function loadContent() {
         const data = await response.json();
 
         title.innerText = data.phrase ? (data.phrase) : "";
-        answer.innerText = data.answer ? (data.answer) : "Nenhuma frase disponível no momento...";
+        answer.innerText = data.answer ? (data.answer) : "Nenhuma frase disponível no momento.";
 
     } catch (error) {
         answer.innerText = "Erro ao carregar conteúdo.";

@@ -1,3 +1,4 @@
+from app.utils.logger import logger
 from app.database.db_connection import get_connection
 from app.utils.db_utils import change_use
 from app.database.queries import (RANDOM_PHRASE)
@@ -7,7 +8,7 @@ def get_phrase():
     """
     Função que retorna uma frase do banco de dados.
     """
-    print("Gerando frase...")
+    logger.info("Gerando frase...")
 
     try:
         conn = get_connection(YAML_PATH)
@@ -24,7 +25,7 @@ def get_phrase():
         return str(phrase[0])
 
     except Exception as e:
-        print(f"Erro ao gerar a frase: {e}")
+        logger.error(f"Erro ao gerar a frase: {e}")
         raise e
 
     finally:

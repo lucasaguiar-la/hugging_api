@@ -30,6 +30,7 @@ def generate_content():
         }
 
     except Exception as e:
+        logger.error(f"Erro ao gerar a frase: {e}")
         return {
             "error": str(e)
         }
