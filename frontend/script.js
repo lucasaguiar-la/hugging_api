@@ -3,16 +3,17 @@ async function loadContent() {
     let answer = document.getElementById("awnser");
 
     try {
-        const response = await fetch("http://localhost:8000/phrase");
+        const response = await fetch("http://localhost:8002/phrase");
 
-        if (!response.ok) {
+        if (!response.ok || !response.status == 200) {
+            console.log(`Algo deu errado na requisição: ${response}`);
             throw new Error(`Erro HTTP: ${response.status}`);
         }
 
         const data = await response.json();
 
-        title.innerText = data.phrase;
-        answer.innerText = data.answer;
+        title.innerText = data.phrase ? (data.phrase) : "";
+        answer.innerText = data.answer ? (data.answer) : "Nenhuma frase disponível no momento...";
 
     } catch (error) {
         answer.innerText = "Erro ao carregar conteúdo.";
