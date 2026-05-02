@@ -1,7 +1,8 @@
+from app.modules.phrases import get_phrase
+from app.api.llm_api import get_ai_response
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from modules.phrases import get_phrase
-from api.hugging_api import get_ai_response
 
 app = FastAPI(title="Zen do Python todo dia")
 
@@ -9,7 +10,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://127.0.0.1:3001",
-        "http://localhost:3001"
+        "http://localhost:3001",
+        "http://192.168.15:3001"
     ],
     allow_credentials=True,
     allow_methods=["*"],

@@ -1,7 +1,7 @@
-from database.db_connection import get_connection
-from utils.db_utils import change_use
-from database.queries import (RANDOM_PHRASE)
-from config.config import (YAML_PATH)
+from app.database.db_connection import get_connection
+from app.utils.db_utils import change_use
+from app.database.queries import (RANDOM_PHRASE)
+from app.core.config import (YAML_PATH)
 
 def get_phrase():
     """

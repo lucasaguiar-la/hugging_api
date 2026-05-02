@@ -1,8 +1,9 @@
+from app.database.queries import (USED_PHRASES)
+
 import os
 import yaml
 from dotenv import load_dotenv
 from string import Template
-from database.queries import (USED_PHRASES)
 
 def load_db_config(yaml_path):
     """

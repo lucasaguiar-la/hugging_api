@@ -1,5 +1,6 @@
+from app.utils.db_utils import load_db_config
+
 import psycopg2
-from utils.db_utils import load_db_config
 
 def get_connection(yaml_path):
     """

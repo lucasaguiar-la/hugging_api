@@ -1,8 +1,9 @@
+from app.modules.token import get_token
+from app.utils.chat_utils import clean_response
+from app.core.config import (URL, MODEL)
+
 from openai import OpenAI
 from dotenv import load_dotenv
-from modules.token import get_token
-from utils.chat_utils import clean_response
-from config.config import (URL, MODEL)
 
 load_dotenv()
 
@@ -40,6 +41,8 @@ def get_ai_response(phrase):
                         "1. Explique o significado conceitual da frase."
                         "2. Explique como essa frase se aplica na prática ao desenvolvimento em Python."
                         "3. Não faça confirmações obvias."
+                        "4. Se a frase for sobre o Zen do Python, vocé deve escrever em inglês (en-US)."
+                        "5. Você não descreve os conceitos acima como uma resposta, mas sim como um gênero textual jornalistico."
                     )
                 },
                 {
